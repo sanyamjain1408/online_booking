@@ -14,7 +14,7 @@ function AppContent() {
   const location = useLocation();
 
   // ✅ Agar login ya signup page pe ho to header/footer hide ho jayenge
-  const hideHeaderFooter = ["/login", "/signup"].includes(location.pathname);
+  const hideHeaderFooter = ["/login", "/signup","/clienthome"].includes(location.pathname);
 
   return (
     <div className="flex flex-col h-screen">

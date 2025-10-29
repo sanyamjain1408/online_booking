@@ -1,6 +1,30 @@
-import React from "react";
+import React, { useState } from "react";
+import axios from "axios";
 
 const Contact = () => {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    number: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post("http://localhost:5000/api/contact", form);
+      alert("Message sent successfully!");
+      setForm({ name: "", email: "", number: "", message: "" }); // clear form
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong!");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#11120F] flex items-center justify-center py-10 px-5">
       <div className="bg-[#393938] shadow-lg rounded-2xl p-8 w-full max-w-lg">
@@ -10,14 +34,15 @@ const Contact = () => {
         </h1>
 
         {/* Form */}
-        <form className="space-y-4 ">
+        <form onSubmit={handleSubmit} className="space-y-4">
           {/* Name */}
-          <div >
-            <label className="block text-gray-200 font-medium mb-1">
-              Name
-            </label>
+          <div>
+            <label className="block text-gray-200 font-medium mb-1">Name</label>
             <input
               type="text"
+              name="name"
+              value={form.name}
+              onChange={handleChange}
               placeholder="Enter your name"
               className="w-full border border-gray-200 rounded-lg p-2 focus:outline-none bg-[#11120F] text-white"
             />
@@ -30,6 +55,9 @@ const Contact = () => {
             </label>
             <input
               type="tel"
+              name="number"
+              value={form.number}
+              onChange={handleChange}
               placeholder="Enter your number"
               className="w-full border border-gray-200 rounded-lg p-2 focus:outline-none bg-[#11120F] text-white"
             />
@@ -37,11 +65,12 @@ const Contact = () => {
 
           {/* Email */}
           <div>
-            <label className="block text-gray-200 font-medium mb-1">
-              Email
-            </label>
+            <label className="block text-gray-200 font-medium mb-1">Email</label>
             <input
               type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
               placeholder="Enter your email"
               className="w-full border border-gray-200 rounded-lg p-2 focus:outline-none bg-[#11120F] text-white"
             />
@@ -53,6 +82,9 @@ const Contact = () => {
               Message
             </label>
             <textarea
+              name="message"
+              value={form.message}
+              onChange={handleChange}
               rows="4"
               placeholder="Enter your message"
               className="w-full border border-gray-200 rounded-lg p-2 focus:outline-none bg-[#11120F] text-white"

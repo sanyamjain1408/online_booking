@@ -1,0 +1,4 @@
+- [x] Add name and phone input fields to ClientHome.jsx booking form
+- [x] Update bookingData to send name, phone, date (selectedDate), remove employee, bookingDate, time
+- [x] Update appointment display to use req.date instead of req.bookingDate
+- [x] Test booking from client and check admin panel for data
